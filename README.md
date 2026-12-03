@@ -18,6 +18,12 @@ AURORA is an early-stage, privacy-focused personal music library. This version i
 
 Requires Node.js 20.9 or newer. Run `npm install`, then `npm run dev`, and open http://localhost:3000. `npm run build` makes a production bundle of this preview; `npm run typecheck` checks TypeScript.
 
+## Install for offline use
+
+Use a production build on `localhost` or a trusted HTTPS host. Open the app while online on each device, wait for “Offline app ready”, and import authorized audio on that device. A mobile phone cannot access a laptop’s `localhost`; it needs its own HTTPS URL or a local HTTPS server reachable from that phone. On Android, use your browser’s Install app / Add to Home screen option. On iPhone, open in Safari and use Share → Add to Home Screen. On desktop, use your browser’s install option. Keep the installation and browser site data; clearing data deletes imported music.
+
+After installation and import, disconnect the device and check that the installed app opens and plays your files. Browser storage limits, eviction, codec support and installation behavior vary by device. The Check storage button requests persistent storage where supported, but the browser can decline. Device libraries are separate and do not sync. Development mode does not register the offline worker.
+
 ## Important limitations
 
 This is **not a production-ready streaming service**. There are no accounts, remote database, cloud upload or streaming, cross-device sync, multi-user playlists, secure offline download, rights-holder reports, moderation dashboard, visualizer, synced lyrics, or a server-backed offline download manager. Do not deploy this preview as a service handling user data.
