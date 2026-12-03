@@ -1,4 +1,4 @@
-export type Track = {id:string; name:string; blob:Blob; format:string; added:number; likes:boolean; plays:number; lyrics:string};
+export type Track = {id:string; name:string; blob:Blob; format:string; added:number; likes:boolean; plays:number; lyrics:string;artist?:string;album?:string;genre?:string;mood?:string};
 export type Playlist = {id:string; name:string; trackIds:string[]};
 const DB='aurora-local-v1';
 let promise:Promise<IDBDatabase>|undefined;

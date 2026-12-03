@@ -8,6 +8,9 @@ AURORA is an early-stage, privacy-focused personal music library. This version i
 - Search by title, like tracks, create and delete playlists, add or remove tracks and change their order. The selected library or playlist is the playback queue.
 - Play, pause, seek, previous/next, shuffle, repeat, volume, speed, bass control and a sleep timer. Keyboard shortcuts are listed in playback settings.
 - Add personal lyrics, view a local most-played list, and switch between dark, light and AMOLED themes.
+- Edit title, artist, album, genre and mood; search these fields and saved lyrics. Smart views filter user-assigned moods or sort by plays and date.
+- Use the 10-band equalizer and presets; check for byte-identical files via local SHA-256.
+- Export or restore playlists and metadata as JSON. Audio is not included; restore matches existing tracks by local ID and will not recreate missing files.
 
 ## Run locally
 
@@ -15,6 +18,6 @@ Requires Node.js 20.9 or newer. Run `npm install`, then `npm run dev`, and open 
 
 ## Important limitations
 
-This is **not a production-ready streaming service**. There are no accounts, remote database, cloud upload or streaming, cross-device sync, multi-user playlists, secure offline download, rights-holder reports, moderation dashboard, full equalizer or visualizer, synced lyrics, or installable/offline PWA. Local audio can play without network after the application is already open; the app shell itself is not yet available offline. Do not deploy this preview as a service handling user data.
+This is **not a production-ready streaming service**. There are no accounts, remote database, cloud upload or streaming, cross-device sync, multi-user playlists, secure offline download, rights-holder reports, moderation dashboard, visualizer, synced lyrics, or installable/offline PWA. Local audio can play without network after the application is already open; the app shell itself is not yet available offline. Do not deploy this preview as a service handling user data.
 
 Only add recordings and lyrics you own or are authorized to use. No sample audio or copyrighted music is included.
