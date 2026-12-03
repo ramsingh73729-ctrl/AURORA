@@ -1,19 +1,20 @@
 # AURORA
 
-AURORA is an early-stage, privacy-focused music library project. This first milestone is a local listening preview built with Next.js and TypeScript.
+AURORA is an early-stage, privacy-focused personal music library. This version is a browser-local player, built with Next.js and TypeScript.
 
-## What works now
+## Available now
 
-- Add audio files from your device after confirming your rights to the recordings.
-- Search the in-memory collection; play, pause, seek, skip, adjust volume, and remove tracks.
-- Audio remains in the browser. Files and the library are not stored or uploaded and are cleared on refresh. Browser format support varies.
+- Import audio you own or are authorized to use. Audio and library information are stored in this browser's IndexedDB and persist on this device until site data is cleared or the browser evicts it. Storage quotas and supported formats vary by browser.
+- Search by title, like tracks, create and delete playlists, add or remove tracks and change their order. The selected library or playlist is the playback queue.
+- Play, pause, seek, previous/next, shuffle, repeat, volume, speed, bass control and a sleep timer. Keyboard shortcuts are listed in playback settings.
+- Add personal lyrics, view a local most-played list, and switch between dark, light and AMOLED themes.
 
 ## Run locally
 
-Requires Node.js 20.9 or newer. Run `npm install`, then `npm run dev`, and open http://localhost:3000. `npm run build` makes a production bundle of the preview; `npm run typecheck` checks TypeScript.
+Requires Node.js 20.9 or newer. Run `npm install`, then `npm run dev`, and open http://localhost:3000. `npm run build` makes a production bundle of this preview; `npm run typecheck` checks TypeScript.
 
-## Project status
+## Important limitations
 
-This is **not a production-ready streaming service**. Accounts, secure uploads, storage, a database, playlists, streaming authorization, offline persistence, moderation and the other features described in the project brief are not implemented yet. Do not deploy this preview as a service holding user data. Future milestones must include server-side ownership validation, access control, security testing and a rights-holder reporting process.
+This is **not a production-ready streaming service**. There are no accounts, remote database, cloud upload or streaming, cross-device sync, multi-user playlists, secure offline download, rights-holder reports, moderation dashboard, full equalizer or visualizer, synced lyrics, or installable/offline PWA. Local audio can play without network after the application is already open; the app shell itself is not yet available offline. Do not deploy this preview as a service handling user data.
 
-No sample audio or copyrighted music is included. Only add recordings you own or are authorized to use.
+Only add recordings and lyrics you own or are authorized to use. No sample audio or copyrighted music is included.
