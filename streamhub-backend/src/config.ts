@@ -14,7 +14,7 @@ const envSchema = z.object({
   SMTP_FROM: z.string().email(),
   GOOGLE_CLIENT_ID: z.string().default(''),
   GOOGLE_CLIENT_SECRET: z.string().default(''),
-  API_ORIGIN: z.string().url().default('http://localhost:3000'),
+  API_ORIGIN: z.string().url().optional(),
 });
 export type AppConfig = z.infer<typeof envSchema>;
 export function parseConfig(input: NodeJS.ProcessEnv): AppConfig {
@@ -23,8 +23,11 @@ export function parseConfig(input: NodeJS.ProcessEnv): AppConfig {
   const origin = new URL(result.data.APP_ORIGIN);
   if (origin.origin !== result.data.APP_ORIGIN) throw new Error('APP_ORIGIN must be an exact origin without a path or trailing slash');
   if (result.data.NODE_ENV==='production' && origin.protocol!=='https:') throw new Error('Production APP_ORIGIN must use HTTPS');
-  const apiOrigin=new URL(result.data.API_ORIGIN);
-  if(apiOrigin.origin!==result.data.API_ORIGIN || (result.data.NODE_ENV==='production' && apiOrigin.protocol!=='https:'))throw new Error('API_ORIGIN must be an exact HTTPS origin in production');
   if(Boolean(result.data.GOOGLE_CLIENT_ID)!==Boolean(result.data.GOOGLE_CLIENT_SECRET))throw new Error('Both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are required to enable Google login');
+  if(result.data.GOOGLE_CLIENT_ID && !result.data.API_ORIGIN)throw new Error('API_ORIGIN is required when Google login is enabled');
+  if(result.data.API_ORIGIN){
+    const apiOrigin=new URL(result.data.API_ORIGIN);
+    if(apiOrigin.origin!==result.data.API_ORIGIN || (result.data.NODE_ENV==='production' && apiOrigin.protocol!=='https:'))throw new Error('API_ORIGIN must be an exact HTTPS origin in production');
+  }
   return result.data;
 }

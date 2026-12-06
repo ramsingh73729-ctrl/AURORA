@@ -7,7 +7,7 @@ import {Resources} from '../resources';
 import {parseConfig} from '../config';
 import {createOpaqueToken,hashOpaqueToken} from './crypto';
 const name='streamhub_oauth_state';
-function oauth(){const c=parseConfig(process.env);if(!c.GOOGLE_CLIENT_ID||!c.GOOGLE_CLIENT_SECRET)throw new ServiceUnavailableException('Google login is not configured');const redirect=`${c.API_ORIGIN}/api/v1/auth/google/callback`;return {c,redirect,client:new OAuth2Client(c.GOOGLE_CLIENT_ID,c.GOOGLE_CLIENT_SECRET,redirect)}}
+function oauth(){const c=parseConfig(process.env);if(!c.GOOGLE_CLIENT_ID||!c.GOOGLE_CLIENT_SECRET||!c.API_ORIGIN)throw new ServiceUnavailableException('Google login is not configured');const redirect=`${c.API_ORIGIN}/api/v1/auth/google/callback`;return {c,redirect,client:new OAuth2Client(c.GOOGLE_CLIENT_ID,c.GOOGLE_CLIENT_SECRET,redirect)}}
 @ApiTags('authentication') @Controller('auth/google')
 export class GoogleController{
  constructor(private readonly resources:Resources){}
